@@ -9,6 +9,7 @@ using NexaStore.Infrastructure;
 using NexaStore.Infrastructure.Persistence;
 using NexaStore.Infrastructure.Persistence.Seeding;
 using Serilog;
+using NexaStore.Infrastructure.AI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,12 +21,14 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
 var connectionString = builder.Configuration.GetConnectionString("NexaStore");
 if (string.IsNullOrWhiteSpace(connectionString))
 {
-    connectionString = "Host=localhost;Port=5432;Database=nexastore;Username=nexastore;Password=nexastore;";
+    connectionString = "Host=localhost;Port=5432;Database=nexastore";
 }
 
 var commerceOptions = builder.Configuration.GetSection(CommerceOptions.SectionName).Get<CommerceOptions>() ?? new();
 builder.Services.AddApplication(commerceOptions);
 builder.Services.AddInfrastructure(connectionString);
+var aiOptions = builder.Configuration.GetSection(AiOptions.SectionName).Get<AiOptions>() ?? new AiOptions();
+builder.Services.AddLocalAi(aiOptions);
 builder.Services.Configure<FrontendOptions>(builder.Configuration.GetSection(FrontendOptions.SectionName));
 var frontendOptions = builder.Configuration.GetSection(FrontendOptions.SectionName).Get<FrontendOptions>() ?? new();
 builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
