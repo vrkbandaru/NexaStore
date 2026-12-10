@@ -18,9 +18,9 @@ namespace NexaStore.Infrastructure.AI
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
             var chatMessages = new List<ChatMessage>(messages.Count + 1)
-        {
+            {
             new(ChatRole.System, AssistantPromptFactory.Create(responseStyle))
-        };
+            };
 
             chatMessages.AddRange(messages.Select(message => new ChatMessage(
                 string.Equals(message.Role, "assistant", StringComparison.OrdinalIgnoreCase)

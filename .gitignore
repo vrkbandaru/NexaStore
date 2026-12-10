@@ -12,3 +12,6 @@ frontend/nexastore-web/dist/
 .env
 .env.*
 !.env.example
+
+# Local development configuration containing secrets
+**/appsettings.Development.json
